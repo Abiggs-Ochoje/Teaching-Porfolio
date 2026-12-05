@@ -1,0 +1,59 @@
+:root {
+    --ink: #3b332f;
+    --muted: #82766f;
+    --purple: #d9957e;
+    --pale: #f7ebe4;
+    --line: #eee3dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #fbf7f2;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(251, 247, 242, .92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { font-weight: 850; letter-spacing: -.04em; font-size: 1.08rem; }
+.brand span, .kicker { color: var(--purple); }
+.back-link { color: #71645d; font-size: .92rem; font-weight: 700; }
+.back-link:hover { color: var(--purple); }
+
+.gallery-hero { padding: 80px 0 50px; text-align: center; background: linear-gradient(180deg, var(--pale), #fbf7f2); }
+.kicker { margin: 0; font-size: .74rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+h1 { margin: 9px 0 14px; font-size: clamp(2.3rem, 6vw, 4.3rem); line-height: 1; letter-spacing: -.06em; }
+.intro { max-width: 650px; margin: auto; color: var(--muted); }
+
+.certificate-section { padding: 38px 0 76px; }
+.certificate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.certificate-card { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 10px 25px rgba(108, 75, 61, .06); transition: transform .2s, box-shadow .2s; }
+.certificate-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(108, 75, 61, .14); }
+.certificate-card img { display: block; width: 100%; aspect-ratio: 1.414 / 1; object-fit: cover; object-position: top; }
+.certificate-card figcaption { padding: 13px 16px 15px; font-size: .92rem; font-weight: 750; }
+
+footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 850px) { .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) {
+    .wrap { width: min(100% - 28px, 1120px); }
+    .nav { min-height: 66px; }
+    .back-link { font-size: .82rem; }
+    .gallery-hero { padding: 58px 0 35px; }
+    .certificate-section { padding: 28px 0 56px; }
+    .certificate-grid { grid-template-columns: 1fr; gap: 16px; }
+}
